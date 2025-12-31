@@ -1,0 +1,54 @@
+================================================================================
+Owjdxb Quick Reference Card
+================================================================================
+
+[INSTALLATION]
+chmod +x install_from_fpk.sh
+sudo ./install_from_fpk.sh owjdxb_fnos_x64_4.0.3-447.fpk
+
+[MANAGEMENT]
+Start:   /opt/apps/owjdxb/manage.sh start
+Stop:    /opt/apps/owjdxb/manage.sh stop
+Status:  /opt/apps/owjdxb/manage.sh status
+Logs:    /opt/apps/owjdxb/manage.sh logs
+Info:    /opt/apps/owjdxb/manage.sh info
+
+[GET ACTIVATION URL]
+./get_activation_url.sh
+# or
+curl -I http://localhost:9118 | grep Location
+
+[ACTIVATION]
+Copy the activation URL and open in browser (Windows/Mac)
+URL format: https://yc.iepose.com/jdxb_server_pc_v3/?...
+
+[KEY DIRECTORIES]
+Program:  /opt/apps/owjdxb/target/
+Data:     /opt/apps/owjdxb/var/store/
+Config:   /opt/apps/owjdxb/etc/
+Logs:     journalctl -u owjdxb
+
+[UNINSTALL]
+sudo ./uninstall.sh
+
+[SYSTEMCTL COMMANDS]
+sudo systemctl start owjdxb
+sudo systemctl stop owjdxb
+sudo systemctl restart owjdxb
+sudo systemctl status owjdxb
+sudo systemctl enable owjdxb
+sudo journalctl -u owjdxb -f
+
+[TROUBLESHOOTING]
+Check port:        sudo netstat -tlnp | grep 9118
+Check process:     ps aux | grep owjdxb
+Check firewall:    sudo ufw allow 9118
+View full logs:    sudo journalctl -u owjdxb -n 100
+Check deps:        ldd /opt/apps/owjdxb/target/bin/owjdxb
+
+[FILES TO TRANSFER]
+1. owjdxb_fnos_x64_4.0.3-447.fpk  (~10MB)
+2. install_from_fpk.sh
+3. uninstall.sh (optional)
+
+================================================================================

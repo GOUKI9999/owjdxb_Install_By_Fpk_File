@@ -1,0 +1,29 @@
+# Temporary files
+*.bak
+*.tmp
+*~
+
+# Log files
+*.log
+
+# Compressed files (keep fpk but ignore others)
+*.tar.gz
+*.zip
+# But keep the fpk file if you want to include it
+# *.fpk
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Test files
+test/
+temp/
+diagnostic.txt

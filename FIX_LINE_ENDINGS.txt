@@ -1,0 +1,43 @@
+================================================================================
+IMPORTANT: Fix Line Endings Before Running Scripts
+================================================================================
+
+The scripts were created on Windows and contain Windows line endings (CRLF).
+They need to be converted to Unix line endings (LF) before use on Linux.
+
+[SOLUTION]
+
+After uploading the scripts to your Linux server, run ONE of these commands:
+
+--- Method 1: Using dos2unix (Recommended) ---
+# Install dos2unix first if not available
+sudo apt-get install dos2unix   # Ubuntu/Debian
+sudo yum install dos2unix        # CentOS/RHEL
+
+# Convert the scripts
+dos2unix install_from_fpk.sh
+dos2unix uninstall.sh
+
+--- Method 2: Using sed (Always available) ---
+sed -i 's/\r$//' install_from_fpk.sh
+sed -i 's/\r$//' uninstall.sh
+
+--- Method 3: Using vi/vim ---
+vi install_from_fpk.sh
+# Type: :set fileformat=unix
+# Type: :wq
+
+Then run:
+chmod +x install_from_fpk.sh
+chmod +x uninstall.sh
+./install_from_fpk.sh owjdxb_fnos_x64_4.0.3-447.fpk
+
+[VERIFICATION]
+
+Check if the fix worked:
+file install_from_fpk.sh
+
+Should show: "... text executable, ASCII text"
+Should NOT show: "... with CRLF line terminators"
+
+================================================================================

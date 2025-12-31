@@ -1,0 +1,20 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Shell scripts must always use LF
+*.sh text eol=lf
+
+# Markdown files
+*.md text eol=lf
+
+# Text files
+*.txt text eol=lf
+
+# Config files
+*.conf text eol=lf
+*.ini text eol=lf
+*.json text eol=lf
+
+# FPK files are binary
+*.fpk binary
+*.tgz binary
